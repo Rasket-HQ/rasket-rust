@@ -1,0 +1,7 @@
+# The toolchain this package is formatted and linted with. scripts/sdk-codegen/run.mjs runs rustfmt
+# from this directory so generated code is formatted by this version; CI checks the MSRV
+# (Cargo.toml's rust-version) separately with `cargo +<msrv> check`.
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

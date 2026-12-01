@@ -1,0 +1,83 @@
+# Publishes the `rasket` crate to crates.io (ADR 0199's amendment). This file is written by
+# scripts/sdk-mirror/export.mjs in the Rasket repository; an edit made here is gone on the next
+# export.
+#
+# A tag v<version> on main publishes it. Trusted publishing: the `publish` job exchanges this run's
+# OIDC token for a short-lived crates.io token. crates.io lets a trusted publisher be added only to
+# a crate that already exists, so the very first release reads a scoped token from the
+# `crates-io` environment's CRATES_IO_TOKEN secret instead; delete that secret, and revoke the
+# token, once trusted publishing is configured. The environment waits for the owner's approval.
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The tagged commit is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME points at a commit that is not on main."
+            exit 1
+          fi
+      - name: The tag, the version and the changelog agree
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME, but Cargo.toml says $version."
+            exit 1
+          fi
+          escaped="$(printf '%s' "$version" | sed 's/[.]/\\./g')"
+          if ! grep -Eq "^## ${escaped}( |$)" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no '## $version' heading."
+            exit 1
+          fi
+      - name: Install the pinned toolchain
+        run: |
+          pinned="$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$pinned" --profile minimal -c rustfmt,clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo package --locked
+
+  publish:
+    name: publish
+    needs: [build]
+    runs-on: ubuntu-latest
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FIRST_RELEASE_TOKEN: ${{ secrets.CRATES_IO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned toolchain
+        run: |
+          pinned="$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$pinned" --profile minimal
+      - id: auth
+        if: env.FIRST_RELEASE_TOKEN == ''
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      # `build` compiled and tested this exact commit; --no-verify keeps the job that holds the
+      # credential from running a build of its own.
+      - name: Publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || env.FIRST_RELEASE_TOKEN }}
+        run: cargo publish --locked --no-verify

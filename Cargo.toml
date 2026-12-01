@@ -1,0 +1,37 @@
+[package]
+name = "rasket"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "The official Rust client for the Rasket email API: send, receive, domains, contacts, broadcasts, webhooks."
+license = "MIT"
+repository = "https://github.com/Rasket-HQ/rasket-rust"
+homepage = "https://www.rasket.com"
+documentation = "https://www.rasket.com/docs/sdk/rust"
+readme = "README.md"
+# crates.io takes at most five.
+keywords = ["email", "email-api", "transactional-email", "smtp", "sms"]
+categories = ["api-bindings", "email", "web-programming::http-client"]
+include = ["src/**", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["rustls"]
+# TLS through rustls (reqwest's own default: aws-lc-rs and the platform's certificate verifier).
+rustls = ["reqwest/rustls"]
+# TLS through the platform's library (OpenSSL, SChannel, Secure Transport) instead.
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+base64 = "0.23"
+hmac = "0.13"
+reqwest = { version = "0.13", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[package.metadata.docs.rs]
+all-features = true

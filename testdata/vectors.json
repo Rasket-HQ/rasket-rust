@@ -1,0 +1,609 @@
+{
+  "$comment": "Shared cases for the Go, PHP and Ruby clients (ADR 0199). run.mjs copies this file to each package's testdata/. The rules are packages/sdk/src/http.ts's; the Svix vector is packages/webhook-verify/src/vectors.test.ts's literal, and run.mjs fails if the two drift. Retry cases assume a backoff random() of 0.5, so the full-jitter waits are 250 ms then 500 ms.",
+  "idempotencyKey": [
+    {
+      "key": "",
+      "valid": false
+    },
+    {
+      "key": "a",
+      "valid": true
+    },
+    {
+      "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": true
+    },
+    {
+      "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": false
+    },
+    {
+      "key": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+      "valid": true,
+      "note": "128 astral characters are 256 UTF-16 units"
+    },
+    {
+      "key": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀a",
+      "valid": false,
+      "note": "257 UTF-16 units"
+    }
+  ],
+  "retry": [
+    {
+      "name": "a GET is retried on a 503",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 503,
+          "body": {
+            "statusCode": 503,
+            "name": "internal_server_error",
+            "message": "Down."
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "object": "ok"
+          }
+        }
+      ],
+      "attempts": 2,
+      "sleepsMs": [250],
+      "outcome": "ok"
+    },
+    {
+      "name": "an unkeyed POST is never retried",
+      "method": "POST",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 503,
+          "body": {
+            "statusCode": 503,
+            "name": "internal_server_error",
+            "message": "Down."
+          }
+        }
+      ],
+      "attempts": 1,
+      "sleepsMs": [],
+      "outcome": "error",
+      "errorName": "internal_server_error"
+    },
+    {
+      "name": "a keyed POST is retried up to the attempt limit",
+      "method": "POST",
+      "keyed": true,
+      "responses": [
+        {
+          "status": 500,
+          "body": {
+            "statusCode": 500,
+            "name": "internal_server_error",
+            "message": "Down."
+          }
+        },
+        {
+          "status": 500,
+          "body": {
+            "statusCode": 500,
+            "name": "internal_server_error",
+            "message": "Down."
+          }
+        },
+        {
+          "status": 500,
+          "body": {
+            "statusCode": 500,
+            "name": "internal_server_error",
+            "message": "Down."
+          }
+        }
+      ],
+      "attempts": 3,
+      "sleepsMs": [250, 500],
+      "outcome": "error",
+      "errorName": "internal_server_error"
+    },
+    {
+      "name": "retry-after is obeyed",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "1"
+          },
+          "body": {
+            "statusCode": 429,
+            "name": "rate_limit_exceeded",
+            "message": "Slow down."
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "object": "ok"
+          }
+        }
+      ],
+      "attempts": 2,
+      "sleepsMs": [1000],
+      "outcome": "ok"
+    },
+    {
+      "name": "a retry-after above the ceiling is not waited for",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "30"
+          },
+          "body": {
+            "statusCode": 429,
+            "name": "rate_limit_exceeded",
+            "message": "Slow down."
+          }
+        }
+      ],
+      "attempts": 1,
+      "sleepsMs": [],
+      "outcome": "error",
+      "errorName": "rate_limit_exceeded"
+    },
+    {
+      "name": "a quota 429 is not retried",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 429,
+          "body": {
+            "statusCode": 429,
+            "name": "daily_quota_exceeded",
+            "message": "Out of emails today."
+          }
+        }
+      ],
+      "attempts": 1,
+      "sleepsMs": [],
+      "outcome": "error",
+      "errorName": "daily_quota_exceeded"
+    },
+    {
+      "name": "501 is not retried",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 501,
+          "body": {
+            "statusCode": 501,
+            "name": "not_implemented",
+            "message": "Not here."
+          }
+        }
+      ],
+      "attempts": 1,
+      "sleepsMs": [],
+      "outcome": "error",
+      "errorName": "not_implemented"
+    },
+    {
+      "name": "a keyed request still running is retried",
+      "method": "POST",
+      "keyed": true,
+      "responses": [
+        {
+          "status": 409,
+          "body": {
+            "statusCode": 409,
+            "name": "concurrent_idempotent_requests",
+            "message": "Still running."
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "object": "ok"
+          }
+        }
+      ],
+      "attempts": 2,
+      "sleepsMs": [250],
+      "outcome": "ok"
+    },
+    {
+      "name": "a 409 of another name is not retried",
+      "method": "POST",
+      "keyed": true,
+      "responses": [
+        {
+          "status": 409,
+          "body": {
+            "statusCode": 409,
+            "name": "invalid_idempotent_request",
+            "message": "Different body."
+          }
+        }
+      ],
+      "attempts": 1,
+      "sleepsMs": [],
+      "outcome": "error",
+      "errorName": "invalid_idempotent_request"
+    },
+    {
+      "name": "a 4xx is not retried",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 404,
+          "body": {
+            "statusCode": 404,
+            "name": "not_found",
+            "message": "No such email."
+          }
+        }
+      ],
+      "attempts": 1,
+      "sleepsMs": [],
+      "outcome": "error",
+      "errorName": "not_found"
+    },
+    {
+      "name": "a body that is not ours is unknown_error and still retried on 5xx",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 502,
+          "raw": "<html>bad gateway</html>"
+        },
+        {
+          "status": 502,
+          "raw": "<html>bad gateway</html>"
+        },
+        {
+          "status": 502,
+          "raw": "<html>bad gateway</html>"
+        }
+      ],
+      "attempts": 3,
+      "sleepsMs": [250, 500],
+      "outcome": "error",
+      "errorName": "unknown_error",
+      "statusCode": 502
+    },
+    {
+      "name": "a 2xx that is not JSON is unknown_error",
+      "method": "GET",
+      "keyed": false,
+      "responses": [
+        {
+          "status": 200,
+          "raw": "ok"
+        }
+      ],
+      "attempts": 1,
+      "sleepsMs": [],
+      "outcome": "error",
+      "errorName": "unknown_error",
+      "statusCode": 200
+    }
+  ],
+  "errors": [
+    {
+      "name": "validation issues",
+      "status": 422,
+      "body": {
+        "statusCode": 422,
+        "name": "validation_error",
+        "message": "Invalid `to` field.",
+        "errors": [
+          {
+            "path": "to",
+            "message": "Required."
+          },
+          {
+            "path": 7,
+            "message": "dropped: path is not a string"
+          }
+        ]
+      },
+      "expect": {
+        "statusCode": 422,
+        "name": "validation_error",
+        "message": "Invalid `to` field.",
+        "errors": [
+          {
+            "path": "to",
+            "message": "Required."
+          }
+        ]
+      }
+    },
+    {
+      "name": "a code and claimable",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "name": "domain_already_registered",
+        "message": "Taken.",
+        "code": 1004,
+        "claimable": true
+      },
+      "expect": {
+        "statusCode": 409,
+        "name": "domain_already_registered",
+        "message": "Taken.",
+        "code": 1004,
+        "claimable": true
+      }
+    },
+    {
+      "name": "sandbox details",
+      "status": 403,
+      "body": {
+        "statusCode": 403,
+        "name": "validation_error",
+        "message": "Sandboxed.",
+        "details": {
+          "recipient": "a@example.com",
+          "region": "us-east-1",
+          "allowed": ["verified_identity", "verified_domain"]
+        }
+      },
+      "expect": {
+        "statusCode": 403,
+        "name": "validation_error",
+        "message": "Sandboxed.",
+        "details": "sandbox",
+        "recipient": "a@example.com"
+      }
+    },
+    {
+      "name": "checks details",
+      "status": 422,
+      "body": {
+        "statusCode": 422,
+        "name": "content_checks_failed",
+        "message": "Checks failed.",
+        "details": {
+          "checks": [
+            {
+              "code": "links",
+              "status": "fail",
+              "title": "Broken link",
+              "message": "A link 404s."
+            }
+          ]
+        }
+      },
+      "expect": {
+        "statusCode": 422,
+        "name": "content_checks_failed",
+        "message": "Checks failed.",
+        "details": "checks",
+        "checks": 1
+      }
+    },
+    {
+      "name": "next-step details",
+      "status": 402,
+      "body": {
+        "statusCode": 402,
+        "name": "subscription_required",
+        "message": "Subscribe first.",
+        "details": {
+          "next": "checkout"
+        }
+      },
+      "expect": {
+        "statusCode": 402,
+        "name": "subscription_required",
+        "message": "Subscribe first.",
+        "details": "checkout"
+      }
+    },
+    {
+      "name": "unknown details are dropped",
+      "status": 400,
+      "body": {
+        "statusCode": 400,
+        "name": "validation_error",
+        "message": "Odd.",
+        "details": {
+          "something": "else"
+        }
+      },
+      "expect": {
+        "statusCode": 400,
+        "name": "validation_error",
+        "message": "Odd.",
+        "details": null
+      }
+    },
+    {
+      "name": "a name newer than this client passes through",
+      "status": 418,
+      "body": {
+        "statusCode": 418,
+        "name": "a_name_from_the_future",
+        "message": "New."
+      },
+      "expect": {
+        "statusCode": 418,
+        "name": "a_name_from_the_future",
+        "message": "New."
+      }
+    }
+  ],
+  "webhooks": {
+    "secret": "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
+    "id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+    "timestamp": "1614265330",
+    "payload": "{\"test\": 2432232314}",
+    "signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=",
+    "cases": [
+      {
+        "name": "the Svix known-answer vector verifies",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "ok"
+      },
+      {
+        "name": "headers in any casing",
+        "headers": {
+          "Svix-Id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "SVIX-TIMESTAMP": "1614265330",
+          "svix-Signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "ok"
+      },
+      {
+        "name": "one of several signatures matches",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,AAAA v2,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE= v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "ok"
+      },
+      {
+        "name": "inside the window, late",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265630,
+        "expect": "ok"
+      },
+      {
+        "name": "missing svix-id",
+        "headers": {
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "missing_id"
+      },
+      {
+        "name": "missing svix-timestamp",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "missing_timestamp"
+      },
+      {
+        "name": "missing svix-signature",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330"
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "missing_signature"
+      },
+      {
+        "name": "a timestamp that is not a number",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "soon",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "invalid_timestamp"
+      },
+      {
+        "name": "too old",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265631,
+        "expect": "timestamp_too_old"
+      },
+      {
+        "name": "too new",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265029,
+        "expect": "timestamp_too_new"
+      },
+      {
+        "name": "a changed body",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232315}",
+        "nowSeconds": 1614265330,
+        "expect": "no_matching_signature"
+      },
+      {
+        "name": "the wrong secret",
+        "secret": "whsec_YW5vdGhlciBzZWNyZXQh",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "no_matching_signature"
+      },
+      {
+        "name": "a secret without its padding",
+        "secret": "whsec_YSBzaXh0ZWVuLWIga2V5IXg",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,XMJbUkZ3TlkoKu3E1fW+IueH7gUVecgTSZUx9g3GRYU="
+        },
+        "body": "{\"test\": 2432232314}",
+        "nowSeconds": 1614265330,
+        "expect": "ok"
+      },
+      {
+        "name": "a signed body that is not JSON",
+        "headers": {
+          "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+          "svix-timestamp": "1614265330",
+          "svix-signature": "v1,aE5G1260jAS4eUjsE1sxSpaEAl8j0b6VOwoF9zx6FTk="
+        },
+        "body": "not json",
+        "nowSeconds": 1614265330,
+        "expect": "invalid_payload"
+      }
+    ]
+  }
+}

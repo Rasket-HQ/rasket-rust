@@ -1,0 +1,1249 @@
+{
+  "documentSha256": "3f790b5e9b4526641b1d17f9b3cdbfcef6fef890214ee69cbaf158bd8163bda8",
+  "routes": [
+    {
+      "key": "emails.send",
+      "method": "POST",
+      "path": "/emails",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": true,
+      "paginate": null
+    },
+    {
+      "key": "emails.get",
+      "method": "GET",
+      "path": "/emails/{email_id}",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.list",
+      "method": "GET",
+      "path": "/emails",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "emails.update",
+      "method": "PATCH",
+      "path": "/emails/{email_id}",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.cancel",
+      "method": "POST",
+      "path": "/emails/{email_id}/cancel",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.share",
+      "method": "POST",
+      "path": "/emails/{email_id}/share",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.metrics",
+      "method": "GET",
+      "path": "/emails/metrics",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.events.list",
+      "method": "GET",
+      "path": "/emails/{email_id}/events",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.diagnose",
+      "method": "POST",
+      "path": "/emails/{email_id}/diagnose",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.shares.list",
+      "method": "GET",
+      "path": "/emails/{email_id}/shares",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "emails.shares.remove",
+      "method": "DELETE",
+      "path": "/emails/{email_id}/shares/{share_id}",
+      "pathParams": [
+        "email_id",
+        "share_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.attachments.list",
+      "method": "GET",
+      "path": "/emails/{email_id}/attachments",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "emails.attachments.get",
+      "method": "GET",
+      "path": "/emails/{email_id}/attachments/{attachment_id}",
+      "pathParams": [
+        "email_id",
+        "attachment_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.receiving.list",
+      "method": "GET",
+      "path": "/emails/receiving",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "emails.receiving.get",
+      "method": "GET",
+      "path": "/emails/receiving/{email_id}",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.receiving.remove",
+      "method": "DELETE",
+      "path": "/emails/receiving/{email_id}",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "emails.receiving.attachments.list",
+      "method": "GET",
+      "path": "/emails/receiving/{email_id}/attachments",
+      "pathParams": [
+        "email_id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "emails.receiving.attachments.get",
+      "method": "GET",
+      "path": "/emails/receiving/{email_id}/attachments/{attachment_id}",
+      "pathParams": [
+        "email_id",
+        "attachment_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "batch.send",
+      "method": "POST",
+      "path": "/emails/batch",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": true,
+      "paginate": null
+    },
+    {
+      "key": "domains.create",
+      "method": "POST",
+      "path": "/domains",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.get",
+      "method": "GET",
+      "path": "/domains/{domain_id}",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.list",
+      "method": "GET",
+      "path": "/domains",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "domains.update",
+      "method": "PATCH",
+      "path": "/domains/{domain_id}",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.remove",
+      "method": "DELETE",
+      "path": "/domains/{domain_id}",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.verify",
+      "method": "POST",
+      "path": "/domains/{domain_id}/verify",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.records",
+      "method": "GET",
+      "path": "/domains/{domain_id}/records",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.claims.create",
+      "method": "POST",
+      "path": "/domains/claim",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.claims.get",
+      "method": "GET",
+      "path": "/domains/{domain_id}/claim",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.claims.verify",
+      "method": "POST",
+      "path": "/domains/{domain_id}/claim/verify",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.regenerateDkim",
+      "method": "POST",
+      "path": "/domains/{domain_id}/dkim/regenerate",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.createSetupLink",
+      "method": "POST",
+      "path": "/domains/{domain_id}/setup-link",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.sendSetupLink",
+      "method": "POST",
+      "path": "/domains/{domain_id}/setup-link/send",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.autoconfigure",
+      "method": "POST",
+      "path": "/domains/{domain_id}/autoconfigure",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.uploadLogo",
+      "method": "POST",
+      "path": "/domains/{domain_id}/logo",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.removeLogo",
+      "method": "DELETE",
+      "path": "/domains/{domain_id}/logo",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.getCertificate",
+      "method": "GET",
+      "path": "/domains/{domain_id}/logo/certificate",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.requestCertificate",
+      "method": "POST",
+      "path": "/domains/{domain_id}/logo/certificate",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.installCertificate",
+      "method": "PATCH",
+      "path": "/domains/{domain_id}/logo/certificate",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.removeCertificate",
+      "method": "DELETE",
+      "path": "/domains/{domain_id}/logo/certificate",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "domains.removeAutoconfigureCredential",
+      "method": "DELETE",
+      "path": "/domains/{domain_id}/autoconfigure/credential",
+      "pathParams": [
+        "domain_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.create",
+      "method": "POST",
+      "path": "/webhooks",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.get",
+      "method": "GET",
+      "path": "/webhooks/{webhook_id}",
+      "pathParams": [
+        "webhook_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.list",
+      "method": "GET",
+      "path": "/webhooks",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "webhooks.update",
+      "method": "PATCH",
+      "path": "/webhooks/{webhook_id}",
+      "pathParams": [
+        "webhook_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.remove",
+      "method": "DELETE",
+      "path": "/webhooks/{webhook_id}",
+      "pathParams": [
+        "webhook_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.rotateSecret",
+      "method": "POST",
+      "path": "/webhooks/{webhook_id}/rotate-secret",
+      "pathParams": [
+        "webhook_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.events.list",
+      "method": "GET",
+      "path": "/webhooks/{webhook_id}/events",
+      "pathParams": [
+        "webhook_id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "webhooks.events.get",
+      "method": "GET",
+      "path": "/webhooks/{webhook_id}/events/{event_id}",
+      "pathParams": [
+        "webhook_id",
+        "event_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.events.replay",
+      "method": "POST",
+      "path": "/webhooks/{webhook_id}/events/{event_id}/replay",
+      "pathParams": [
+        "webhook_id",
+        "event_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.attempts.list",
+      "method": "GET",
+      "path": "/webhooks/{webhook_id}/events/{event_id}/attempts",
+      "pathParams": [
+        "webhook_id",
+        "event_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.parked.list",
+      "method": "GET",
+      "path": "/webhooks/{webhook_id}/parked",
+      "pathParams": [
+        "webhook_id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "webhooks.parked.deliver",
+      "method": "POST",
+      "path": "/webhooks/{webhook_id}/parked/deliver",
+      "pathParams": [
+        "webhook_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "suppressions.create",
+      "method": "POST",
+      "path": "/suppressions",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "suppressions.get",
+      "method": "GET",
+      "path": "/suppressions/{suppression}",
+      "pathParams": [
+        "suppression"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "suppressions.list",
+      "method": "GET",
+      "path": "/suppressions",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "suppressions.remove",
+      "method": "DELETE",
+      "path": "/suppressions/{suppression}",
+      "pathParams": [
+        "suppression"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "suppressions.batch.add",
+      "method": "POST",
+      "path": "/suppressions/batch/add",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "suppressions.batch.remove",
+      "method": "POST",
+      "path": "/suppressions/batch/remove",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.create",
+      "method": "POST",
+      "path": "/contacts",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.get",
+      "method": "GET",
+      "path": "/contacts/{contact}",
+      "pathParams": [
+        "contact"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.list",
+      "method": "GET",
+      "path": "/contacts",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "empty_page"
+    },
+    {
+      "key": "contacts.update",
+      "method": "PATCH",
+      "path": "/contacts/{contact}",
+      "pathParams": [
+        "contact"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.remove",
+      "method": "DELETE",
+      "path": "/contacts/{contact}",
+      "pathParams": [
+        "contact"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.properties.create",
+      "method": "POST",
+      "path": "/contact-properties",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.properties.get",
+      "method": "GET",
+      "path": "/contact-properties/{contact_property_id}",
+      "pathParams": [
+        "contact_property_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.properties.list",
+      "method": "GET",
+      "path": "/contact-properties",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "contacts.properties.update",
+      "method": "PATCH",
+      "path": "/contact-properties/{contact_property_id}",
+      "pathParams": [
+        "contact_property_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.properties.remove",
+      "method": "DELETE",
+      "path": "/contact-properties/{contact_property_id}",
+      "pathParams": [
+        "contact_property_id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.segments.list",
+      "method": "GET",
+      "path": "/contacts/{contact}/segments",
+      "pathParams": [
+        "contact"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "contacts.segments.add",
+      "method": "POST",
+      "path": "/contacts/{contact}/segments/{segment}",
+      "pathParams": [
+        "contact",
+        "segment"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.segments.remove",
+      "method": "DELETE",
+      "path": "/contacts/{contact}/segments/{segment}",
+      "pathParams": [
+        "contact",
+        "segment"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.topics.list",
+      "method": "GET",
+      "path": "/contacts/{contact_id}/topics",
+      "pathParams": [
+        "contact_id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "contacts.topics.update",
+      "method": "PATCH",
+      "path": "/contacts/{contact_id}/topics",
+      "pathParams": [
+        "contact_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.consent.list",
+      "method": "GET",
+      "path": "/contacts/{contact_id}/consent",
+      "pathParams": [
+        "contact_id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "contacts.imports.create",
+      "method": "POST",
+      "path": "/contacts/imports",
+      "pathParams": [],
+      "body": "multipart",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.imports.list",
+      "method": "GET",
+      "path": "/contacts/imports",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "contacts.imports.get",
+      "method": "GET",
+      "path": "/contacts/imports/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.verifications.estimate",
+      "method": "POST",
+      "path": "/contacts/verifications/estimate",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.verifications.create",
+      "method": "POST",
+      "path": "/contacts/verifications",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": true,
+      "paginate": null
+    },
+    {
+      "key": "contacts.verifications.get",
+      "method": "GET",
+      "path": "/contacts/verifications/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.verifications.removeInvalid",
+      "method": "DELETE",
+      "path": "/contacts/verifications/{id}/invalid-contacts",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "contacts.verifications.tagRisky",
+      "method": "POST",
+      "path": "/contacts/verifications/{id}/tag-risky",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.create",
+      "method": "POST",
+      "path": "/segments",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.get",
+      "method": "GET",
+      "path": "/segments/{segment}",
+      "pathParams": [
+        "segment"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.list",
+      "method": "GET",
+      "path": "/segments",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "segments.update",
+      "method": "PATCH",
+      "path": "/segments/{segment}",
+      "pathParams": [
+        "segment"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.remove",
+      "method": "DELETE",
+      "path": "/segments/{segment}",
+      "pathParams": [
+        "segment"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.contacts",
+      "method": "GET",
+      "path": "/segments/{segment}/contacts",
+      "pathParams": [
+        "segment"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "segments.addContacts",
+      "method": "POST",
+      "path": "/segments/{segment}/contacts/batch/add",
+      "pathParams": [
+        "segment"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.removeContacts",
+      "method": "POST",
+      "path": "/segments/{segment}/contacts/batch/remove",
+      "pathParams": [
+        "segment"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.metrics",
+      "method": "GET",
+      "path": "/segments/{segment}/metrics",
+      "pathParams": [
+        "segment"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "segments.preview",
+      "method": "POST",
+      "path": "/segments/preview",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.create",
+      "method": "POST",
+      "path": "/broadcasts",
+      "pathParams": [],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.get",
+      "method": "GET",
+      "path": "/broadcasts/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.list",
+      "method": "GET",
+      "path": "/broadcasts",
+      "pathParams": [],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "broadcasts.update",
+      "method": "PATCH",
+      "path": "/broadcasts/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.remove",
+      "method": "DELETE",
+      "path": "/broadcasts/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.send",
+      "method": "POST",
+      "path": "/broadcasts/{id}/send",
+      "pathParams": [
+        "id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.cancel",
+      "method": "POST",
+      "path": "/broadcasts/{id}/cancel",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.recipients",
+      "method": "GET",
+      "path": "/broadcasts/{id}/recipients",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "broadcasts.clickedLinks",
+      "method": "GET",
+      "path": "/broadcasts/{id}/clicked-links",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": true,
+      "idempotent": false,
+      "paginate": "has_more"
+    },
+    {
+      "key": "broadcasts.checklist",
+      "method": "GET",
+      "path": "/broadcasts/{id}/checklist",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.checks",
+      "method": "POST",
+      "path": "/broadcasts/{id}/checks",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.duplicate",
+      "method": "POST",
+      "path": "/broadcasts/{id}/duplicate",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.saveAsTemplate",
+      "method": "POST",
+      "path": "/broadcasts/{id}/save-as-template",
+      "pathParams": [
+        "id"
+      ],
+      "body": null,
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    },
+    {
+      "key": "broadcasts.sendTest",
+      "method": "POST",
+      "path": "/broadcasts/{id}/test",
+      "pathParams": [
+        "id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": true,
+      "paginate": null
+    },
+    {
+      "key": "contacts.smsConsent.update",
+      "method": "PATCH",
+      "path": "/contacts/{contact_id}/sms-consent",
+      "pathParams": [
+        "contact_id"
+      ],
+      "body": "json",
+      "query": false,
+      "idempotent": false,
+      "paginate": null
+    }
+  ],
+  "handWritten": [
+    "webhooks.verify"
+  ],
+  "excluded": [
+    "webhooks.events.replayMany"
+  ]
+}
